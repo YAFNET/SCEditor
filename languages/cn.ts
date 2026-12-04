@@ -13,6 +13,8 @@
 		'Characters remaining:': '剩下的角色：',
 		'Post Reply': '发布回复',
 		'Note': '笔记',
+		'Select the note type:': '选择注释类型：',
+		'Enter the note inside the following box:': '在下面的框中输入注释：',
 		'User Attachments': '用户附件',
 		'Insert a Vimeo video': '插入Vimeo视频',
 		'User Albums': '用户专辑',

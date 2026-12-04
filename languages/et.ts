@@ -3,6 +3,8 @@
 
 	sceditor.locale['et'] = {
 		'Note': 'Märk',
+		'Select the note type:': 'Vali märkuse tüüp:',
+		'Enter the note inside the following box:': 'Sisesta märkus allolevasse kasti:',
 		'Characters remaining:': 'Tegelased jäävad:',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Sisestage manustatud meedia nagu YouTube i video, Facebooki postitus või Twitteri olek.',
 		'More BBCode': 'Veel BBCODE',

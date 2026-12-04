@@ -7,6 +7,8 @@
 
 	sceditor.locale['ar'] = {
 		'Note': 'ملحوظة',
+		'Select the note type:': 'اختر نوع الملاحظة:',
+		'Enter the note inside the following box:': 'أدخل الملاحظة في المربع التالي:',
 		'Highlight': 'تسليط الضوء',
 		'User Albums': 'ألبومات المستخدم',
 		'Insert an Instagram Post': 'أدخل منشور Instagram',

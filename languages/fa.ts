@@ -7,6 +7,8 @@
 	sceditor.locale['fa'] = {
 		'Highlight': 'برجسته کردن',
 		'Note': 'یادداشت',
+		'Select the note type:': 'نوع یادداشت را انتخاب کنید:',
+		'Enter the note inside the following box:': 'یادداشت را در کادر زیر وارد کنید:',
 		'Post Reply': 'پاسخ پست',
 		'Insert a Vimeo video': 'یک ویدیوی Vimeo را وارد کنید',
 		'Insert an Facebook Post': 'یک پست فیس بوک را وارد کنید',

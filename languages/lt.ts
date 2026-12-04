@@ -7,6 +7,8 @@
 
 	sceditor.locale['lt'] = {
 		'Note': 'PASTABA',
+		'Select the note type:': 'Pasirinkite pastabos tipą:',
+		'Enter the note inside the following box:': 'Įveskite pastabą į šį laukelį:',
 		'Post Reply': 'Paskelbkite atsakymą',
 		'Characters remaining:': 'Liko personažai:',
 		'User Attachments': 'Vartotojo priedai',

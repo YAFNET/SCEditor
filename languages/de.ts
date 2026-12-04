@@ -5,6 +5,8 @@
 		'Highlight': 'Hervorheben',
 		'User Albums': 'Benutzeralben',
 		'Note': 'Notiz',
+		'Select the note type:': 'Wählen Sie die Art der Notiz:',
+		'Enter the note inside the following box:': 'Geben Sie die Notiz in das folgende Feld ein:',
 		'Insert a Vimeo video': 'Fügen Sie ein Vimeo -Video ein',
 		'User Attachments': 'Benutzeranhänge',
 		'Insert an Instagram Post': 'Fügen Sie einen Instagram -Beitrag ein',

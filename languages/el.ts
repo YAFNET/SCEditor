@@ -6,6 +6,8 @@
 
 	sceditor.locale['el'] = {
 		'Note': 'Σημείωμα',
+		'Select the note type:': 'Επιλέξτε τον τύπο της σημείωσης:',
+		'Enter the note inside the following box:': 'Εισαγάγετε τη σημείωση στο παρακάτω πλαίσιο:',
 		'Highlight': 'Αποκορύφωμα',
 		'Post Reply': 'Ανάρτηση',
 		'Characters remaining:': 'Χαρακτήρες που απομένουν:',

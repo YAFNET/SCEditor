@@ -7,6 +7,8 @@
 
 	sceditor.locale['fi'] = {
 		'Note': 'Huomautus',
+		'Select the note type:': 'Valitse huomautuksen tyyppi:',
+		'Enter the note inside the following box:': 'Kirjoita huomautus alla olevaan kenttään:',
 		'Characters remaining:': 'Jäljellä olevat merkit:',
 		'Insert a Vimeo video': 'Aseta Vimeo -video',
 		'More BBCode': 'Lisää BBCODE',

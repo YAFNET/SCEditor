@@ -4,6 +4,8 @@
 	sceditor.locale['uk'] = {
 		'Highlight': 'Висвітлювати',
 		'Note': 'Примітка',
+		'Select the note type:': 'Виберіть тип нотатки:',
+		'Enter the note inside the following box:': 'Введіть нотатку в поле нижче:',
 		'Characters remaining:': 'Персонажі, що залишилися:',
 		'More BBCode': 'Більше BBCode',
 		'User Attachments': 'Вкладення користувача',

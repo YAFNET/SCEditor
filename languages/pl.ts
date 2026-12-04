@@ -9,6 +9,8 @@
 		'Highlight': 'Atrakcja',
 		'Post Reply': 'Post Odpowiedz',
 		'Note': 'Notatka',
+		'Select the note type:': 'Wybierz typ notatki:',
+		'Enter the note inside the following box:': 'Wpisz notatkę w poniższym polu:',
 		'User Albums': 'Albumy użytkowników',
 		'Insert an Instagram Post': 'Włóż post na Instagramie',
 		'Characters remaining:': 'Postacie pozostałe:',

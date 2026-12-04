@@ -8,6 +8,8 @@
 
 	sceditor.locale['it-IT'] = {
 		'Note': 'Nota',
+		'Select the note type:': 'Seleziona il tipo di nota:',
+		'Enter the note inside the following box:': 'Inserisci la nota nella casella seguente:',
 		'Post Reply': 'Post Rispondi',
 		'More BBCode': 'Più bbcode',
 		'Insert a Vimeo video': 'Inserisci un video di Vimeo',

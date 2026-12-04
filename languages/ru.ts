@@ -3,6 +3,8 @@
 
 	sceditor.locale['ru'] = {
 		'Note': 'Примечание',
+		'Select the note type:': 'Выберите тип заметки:',
+		'Enter the note inside the following box:': 'Введите заметку в поле ниже:',
 		'Post Reply': 'Поместите ответ',
 		'Insert a Vimeo video': 'Вставьте видео Vimeo',
 		'Insert an Facebook Post': 'Вставьте сообщение на Facebook',

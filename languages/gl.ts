@@ -10,6 +10,8 @@
 		'Insert an Instagram Post': 'Inserir unha publicación de Instagram',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Inserir un soporte de inserción como un vídeo de YouTube, publicación de Facebook ou estado de Twitter.',
 		'Note': 'Nota',
+		'Select the note type:': 'Selecciona o tipo de nota:',
+		'Enter the note inside the following box:': 'Escribe a nota na seguinte caixa:',
 		'Post Reply': 'Publicar resposta',
 		'Highlight': 'Resaltar',
 		'Insert a Vimeo video': 'Inserir un vídeo de Vimeo',

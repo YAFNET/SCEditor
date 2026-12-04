@@ -8,6 +8,8 @@
 
 	sceditor.locale['nl'] = {
 		'Note': 'Opmerking',
+		'Select the note type:': 'Selecteer het type notitie:',
+		'Enter the note inside the following box:': 'Voer de notitie in het onderstaande vak in:',
 		'Post Reply': 'Post antwoord',
 		'User Albums': 'Gebruikersalbums',
 		'User Attachments': 'Gebruikersbijlagen',

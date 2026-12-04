@@ -6,6 +6,8 @@
 
 	sceditor.locale['fr-FR'] = {
 		'Note': 'Note',
+		'Select the note type:': 'Sélectionnez le type de note :',
+		'Enter the note inside the following box:': 'Saisissez la note dans le champ ci-dessous :',
 		'Post Reply': 'Publier une réponse',
 		'Highlight': 'Souligner',
 		'Characters remaining:': 'Personnages restants:',

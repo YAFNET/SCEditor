@@ -12,6 +12,8 @@
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': '插入諸如YouTube視頻，Facebook帖子或Twitter狀態之類的嵌入媒體。',
 		'More BBCode': '更多的bbcode',
 		'Note': '筆記',
+		'Select the note type:': '選擇註記類型：',
+		'Enter the note inside the following box:': '在下方方塊中輸入註記：',
 		'Characters remaining:': '剩下的角色：',
 		'Post Reply': '發布回复',
 		'Highlight': '強調',

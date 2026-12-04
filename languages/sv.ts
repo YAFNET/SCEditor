@@ -3,6 +3,8 @@
 
 	sceditor.locale['sv-SE'] = {
 		'Note': 'Notera',
+		'Select the note type:': 'Välj typ av anteckning:',
+		'Enter the note inside the following box:': 'Skriv anteckningen i rutan nedan:',
 		'Highlight': 'Markera',
 		'Characters remaining:': 'Karaktärer kvar:',
 		'Insert an Facebook Post': 'Sätt in ett Facebook -inlägg',

@@ -7,6 +7,8 @@
 
 	sceditor.locale['id'] = {
 		'Note': 'Catatan',
+		'Select the note type:': 'Pilih jenis catatan:',
+		'Enter the note inside the following box:': 'Masukkan catatan di kotak berikut:',
 		'More BBCode': 'Lebih banyak bbcode',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Masukkan media sematan seperti video YouTube, posting Facebook atau status Twitter.',
 		'Insert a Vimeo video': 'Masukkan video vimeo',

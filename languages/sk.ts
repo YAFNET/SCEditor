@@ -6,6 +6,8 @@
 	'use strict';
 	sceditor.locale['sk'] = {
 		'Note': 'Poznámka',
+		'Select the note type:': 'Vyberte typ poznámky:',
+		'Enter the note inside the following box:': 'Zadajte poznámku do nasledujúceho poľa:',
 		'Copy': 'Kopírovať',
 		'User Attachments': 'Prílohy používateľa',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Vložte médiá vloženia, ako je video YouTube, príspevok na Facebooku alebo stav Twitteru.',

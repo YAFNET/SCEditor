@@ -7,6 +7,8 @@
 
 	sceditor.locale['cs'] = {
 		'Note': 'Poznámka',
+		'Select the note type:': 'Vyberte typ poznámky:',
+		'Enter the note inside the following box:': 'Zadejte poznámku do následujícího pole:',
 		'Post Reply': 'Odpovědět',
 		'User Albums': 'Uživatelská alba',
 		'Characters remaining:': 'Zbývající znaky:',

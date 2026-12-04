@@ -8,6 +8,8 @@
 	sceditor.locale['es'] = {
 		'Highlight': 'Destacar',
 		'Note': 'Nota',
+		'Select the note type:': 'Selecciona el tipo de nota:',
+		'Enter the note inside the following box:': 'Escribe la nota en el siguiente cuadro:',
 		'Insert an Facebook Post': 'Inserte una publicación de Facebook',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Inserte un medio de incrustación como un video de YouTube, una publicación de Facebook o un estado de Twitter.',
 		'User Attachments': 'Archivos adjuntos de usuario',

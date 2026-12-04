@@ -7,6 +7,8 @@
 
 	sceditor.locale['nb-NO'] = {
 		'Note': 'Note',
+		'Select the note type:': 'Velg type notat:',
+		'Enter the note inside the following box:': 'Skriv inn notatet i feltet nedenfor:',
 		'User Attachments': 'Brukervedlegg',
 		'Highlight': 'Høydepunkt',
 		'Post Reply': 'Legg ut svar',

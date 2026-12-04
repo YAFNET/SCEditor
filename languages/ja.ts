@@ -8,6 +8,8 @@
 	sceditor.locale['ja'] = {
 		'Highlight': 'ハイライト',
 		'Note': '注記',
+		'Select the note type:': 'ノートの種類を選択:',
+		'Enter the note inside the following box:': '次のボックスにノートを入力してください:',
 		'Characters remaining:': '残りのキャラクター：',
 		'Insert a Vimeo video': 'Vimeoビデオを挿入します',
 		'User Albums': 'ユーザーアルバム',

@@ -7,6 +7,8 @@
 	sceditor.locale['tr'] = {
 		'Highlight': 'Vurgulamak',
 		'Note': 'Not',
+		'Select the note type:': 'Not türünü seçin:',
+		'Enter the note inside the following box:': 'Notu aşağıdaki kutuya girin:',
 		'Post Reply': 'Yanıtla',
 		'Insert a Vimeo video': 'Bir Vimeo videosu ekleyin',
 		'User Albums': 'Kullanıcı albümleri',

@@ -7,6 +7,8 @@
 
 	sceditor.locale['ca'] = {
 		'Note': 'Nota',
+		'Select the note type:': 'Selecciona el tipus de nota:',
+		'Enter the note inside the following box:': 'Escriu la nota al quadre següent:',
 		'Insert a Vimeo video': 'Inseriu un vídeo de Vimeo',
 		'Insert an Facebook Post': 'Inseriu una publicació de Facebook',
 		'Insert an embed media like a YouTube video, facebook post or twitter status.': 'Inseriu un suport incrustat com un vídeo de YouTube, una publicació de Facebook o un estat de Twitter.',

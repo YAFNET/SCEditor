@@ -7,6 +7,8 @@
 
 	sceditor.locale['vi'] = {
 		'Note': 'Ghi chú',
+		'Select the note type:': 'Chọn loại ghi chú:',
+		'Enter the note inside the following box:': 'Nhập ghi chú vào ô bên dưới:',
 		'More BBCode': 'Thêm BBCode',
 		'Insert an Instagram Post': 'Chèn một bài đăng trên Instagram',
 		'Insert a Vimeo video': 'Chèn video Vimeo',

@@ -66,6 +66,8 @@
 		'Insert an Instagram Post': '',
 		'Insert an Facebook Post': '',
 		'Note': '',
+		'Select the note type:': '',
+		'Enter the note inside the following box:': '',
 		'Post Reply': '',
 		'Characters remaining:': '',
 		'Default': '',

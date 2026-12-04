@@ -8,6 +8,8 @@
 
 	sceditor.locale['hu'] = {
 		'Note': 'Jegyzet',
+		'Select the note type:': 'Válassza ki a megjegyzés típusát:',
+		'Enter the note inside the following box:': 'Írja be a megjegyzést az alábbi mezőbe:',
 		'Post Reply': 'Küldjön válasz',
 		'Characters remaining:': 'A fennmaradó karakterek:',
 		'User Attachments': 'Felhasználói mellékletek',
