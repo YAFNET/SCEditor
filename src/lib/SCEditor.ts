@@ -341,6 +341,8 @@ export default function SCEditor(
 	let handlePasteData: (data: PasteData) => void;
 	let handleKeyDown: (e: KeyboardEvent) => void;
 	let handleBackSpace: (e: KeyboardEvent) => void;
+	let handleQuoteHeaderInput: (e: InputEvent) => void;
+	let deleteSelectionFromQuoteHeader: () => boolean;
 	let handleKeyPress: (e: KeyboardEvent) => void;
 	let handleFormReset: () => void;
 	let handleMouseDown: () => void;
@@ -729,6 +731,7 @@ export default function SCEditor(
 		dom.on(wysiwygBody, 'keypress', handleKeyPress as EventListener);
 		dom.on(wysiwygBody, 'keydown', handleKeyDown as EventListener);
 		dom.on(wysiwygBody, 'keydown', handleBackSpace as EventListener);
+		dom.on(wysiwygBody, 'beforeinput', handleQuoteHeaderInput as EventListener);
 		dom.on(wysiwygBody, 'keyup', appendNewLine);
 		dom.on(wysiwygBody, 'blur', valueChangedBlur);
 		dom.on(wysiwygBody, 'keyup', valueChangedKeyUp as EventListener);
@@ -1721,6 +1724,9 @@ export default function SCEditor(
 			if (!options.enablePasteFiltering) {
 				data.html = sanitize(data['text/html'] as string);
 			}
+
+			// a selection that starts with the name of a quote: the pasted text is not the name
+			deleteSelectionFromQuoteHeader();
 
 			handlePasteData(data);
 
@@ -3452,6 +3458,140 @@ export default function SCEditor(
 		delete shortcutHandlers[shortcut.toLowerCase()];
 
 		return base;
+	};
+
+	/**
+	 * Deletes a selection that starts with the name of a quote (the cite of a blockquote) and goes on after it.
+	 *
+	 * The name is editable, but the browser keeps the first block of a deleted selection: the text typed or
+	 * pasted over such a selection (e.g. everything selected with Ctrl+A) went into the name of the quote,
+	 * so the text became the name and the message was empty. A quote that is selected completely is
+	 * removed with its name, a quote that is selected in part keeps its name.
+	 *
+	 * @return If the selection was deleted.
+	 * @private
+	 */
+	deleteSelectionFromQuoteHeader = function () {
+		const selection = wysiwygDocument.getSelection();
+
+		if (!selection || !selection.rangeCount) {
+			return false;
+		}
+
+		const range = selection.getRangeAt(0);
+
+		if (range.collapsed) {
+			return false;
+		}
+
+		const header = Array.from(wysiwygBody.querySelectorAll<HTMLElement>('blockquote > cite')).find(cite => {
+			if (!range.intersectsNode(cite)) {
+				return false;
+			}
+
+			// the name is changed: nothing to do
+			if (cite.contains(range.startContainer) && cite.contains(range.endContainer)) {
+				return false;
+			}
+
+			// the selection starts in the name, or there is no text between its start and the name
+			const before = wysiwygDocument.createRange();
+
+			before.setStart(range.startContainer, range.startOffset);
+			before.setEndBefore(cite);
+
+			return cite.contains(range.startContainer) || before.toString() === '';
+		});
+
+		if (!header) {
+			return false;
+		}
+
+		const quote = header.parentElement as HTMLElement;
+		const quoteContents = wysiwygDocument.createRange();
+
+		quoteContents.selectNodeContents(quote);
+
+		if (range.compareBoundaryPoints(Range.END_TO_END, quoteContents) >= 0) {
+			// the whole quote: removed with its name
+			const quoteNode = wysiwygDocument.createRange();
+
+			quoteNode.selectNode(quote);
+
+			if (range.compareBoundaryPoints(Range.START_TO_START, quoteNode) > 0) {
+				range.setStartBefore(quote);
+			}
+		} else {
+			// a part of the text of the quote: the name stays
+			range.setStartAfter(header);
+		}
+
+		range.deleteContents();
+
+		// the empty rest of a quote that ended in the selection
+		if (quote.isConnected && !quote.contains(header) && !(quote.textContent || '').trim() &&
+			!quote.querySelector('img,iframe,video,audio')) {
+			quote.remove();
+		}
+
+		range.collapse(true);
+
+		// a space next to the deleted text is the first or last character of its line now: the browser would
+		// drop it as invisible (like its own delete does, it becomes a non-breaking space)
+		const container = range.startContainer;
+		const offset = range.startOffset;
+		const after = container.nodeType === dom.TEXT_NODE ? container : container.childNodes[offset];
+		const beforeNode = container.nodeType === dom.TEXT_NODE ? container : container.childNodes[offset - 1];
+
+		if (after && after.nodeType === dom.TEXT_NODE && (after !== container || offset === 0) &&
+			(after.nodeValue || '').startsWith(' ')) {
+			after.nodeValue = ' ' + (after.nodeValue as string).slice(1);
+		}
+
+		if (beforeNode && beforeNode.nodeType === dom.TEXT_NODE &&
+			(beforeNode !== container || offset === (beforeNode.nodeValue || '').length) &&
+			(beforeNode.nodeValue || '').endsWith(' ')) {
+			beforeNode.nodeValue = (beforeNode.nodeValue as string).slice(0, -1) + ' ';
+		}
+
+		// changing the text moved the caret of the text node
+		if (container.nodeType === dom.TEXT_NODE) {
+			range.setStart(container, offset);
+			range.collapse(true);
+		}
+
+		selection.removeAllRanges();
+		selection.addRange(range);
+
+		return true;
+	};
+
+	/**
+	 * Text typed over a selection that starts with the name of a quote, Enter and Delete on it: the
+	 * selection is deleted first, see deleteSelectionFromQuoteHeader.
+	 * @private
+	 */
+	handleQuoteHeaderInput = function (e) {
+		const type = e.inputType;
+
+		if (!/^(insertText|insertReplacementText|insertParagraph|insertLineBreak|delete)/.test(type) ||
+			!deleteSelectionFromQuoteHeader()) {
+			return;
+		}
+
+		e.preventDefault();
+
+		if (type === 'insertText' || type === 'insertReplacementText') {
+			const text = e.data ?? e.dataTransfer?.getData('text/plain') ?? '';
+
+			if (text) {
+				wysiwygDocument.execCommand('insertText', false, text);
+			}
+		} else if (type === 'insertParagraph' || type === 'insertLineBreak') {
+			wysiwygDocument.execCommand(type, false);
+		}
+
+		triggerValueChanged();
 	};
 
 	/**
