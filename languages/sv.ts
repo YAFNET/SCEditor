@@ -41,7 +41,6 @@
 		'Rows:': 'Rader',
 		'Cols:': 'Kolumner',
 		'Insert a table': 'Infoga tabell',
-		'Insert a horizontal rule': 'Infoga skiljestreck',
 		'Code': 'Kod',
 		'Insert an image': 'Infoga bild',
 		'E-mail:': 'E-post',
@@ -49,8 +48,6 @@
 		'URL:': 'URL:',
 		'Insert a link': 'Infoga länk',
 		'Unlink': 'Ta bort länk',
-		'More': 'Mer',
-		'Insert an emoticon': 'Infoga smiley',
 		'Video URL:': 'Video URL',
 		'Insert': 'Infoga',
 		'Cancel': 'Avbryt',
@@ -62,6 +59,13 @@
 		'Insert a YouTube video': 'Infoga YouTube-video',
 		'View source': 'Visa källkod',
 		'Description (optional):': 'Beskrivning (valfritt):',
+		'Default': 'Standard',
+		'Facebook post URL:': 'URL till Facebook-inlägg:',
+		'Instagram Post URL:': 'URL till Instagram-inlägg:',
+		'Media URL:': 'Media-URL:',
+		'Insert current date': 'Infoga dagens datum',
+		'Insert current time': 'Infoga aktuell tid',
+		'Maximize': 'Maximera',
 		dateFormat: 'year-month-day'
 	};
 

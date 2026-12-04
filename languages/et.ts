@@ -40,7 +40,6 @@
 		'Rows:': 'Read',
 		'Cols:': 'Veerud',
 		'Insert a table': 'Sisesta tabel',
-		'Insert a horizontal rule': 'Sisesta horisontaalne joon',
 		'Code': 'Kood',
 		'Insert a Quote': 'Sisesta tsitaat',
 		'Insert an image': 'Sisesta pilt',
@@ -49,8 +48,6 @@
 		'URL:': 'Link',
 		'Insert a link': 'Sisesta link',
 		'Unlink': 'Eemalda link',
-		'More': 'Veel',
-		'Insert an emoticon': 'Sisesta emotikon',
 		'Video URL:': 'Video link',
 		'Insert': 'Sisesta',
 		'Cancel': 'Tühista',
@@ -61,6 +58,14 @@
 		'Ctrl+Enter to insert': 'Ctrl+Enter sisestab',
 		'Insert a YouTube video': 'Sisesta YouTube video',
 		'View source': 'Vaata lähtekoodi',
+		'Default': 'Vaikimisi',
+		'Facebook post URL:': 'Facebooki postituse link:',
+		'Instagram Post URL:': 'Instagrami postituse link:',
+		'Media URL:': 'Meedia link:',
+		'Insert current date': 'Lisa praegune kuupäev',
+		'Insert current time': 'Lisa praegune kellaaeg',
+		'Maximize': 'Maksimeeri',
+		'Description (optional):': 'Kirjeldus (valikuline):',
 
 		dateFormat: 'day.month.year'
 	};

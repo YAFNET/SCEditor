@@ -39,7 +39,6 @@
 		'Rows:': 'Строки',
 		'Cols:': 'Столбцы',
 		'Insert a table': 'Таблица',
-		'Insert a horizontal rule': 'Горизонтальная линия',
 		'Code': 'Код',
 		'Insert a Quote': 'Цитата',
 		'Insert an image': 'Изображение',
@@ -48,8 +47,6 @@
 		'URL:': 'URL:',
 		'Insert a link': 'Ссылка',
 		'Unlink': 'Удалить ссылку',
-		'More': 'Больше',
-		'Insert an emoticon': 'Смайлы',
 		'Video URL:': 'Видео URL',
 		'Insert': 'Вставить',
 		'Cancel': 'Отмена',
@@ -62,6 +59,13 @@
 		'View source': 'Показать код',
 		'Maximize': 'Развернуть',
 		'Description (optional):': 'Описание (необязательно):',
+		'Default': 'По умолчанию',
+		'Facebook post URL:': 'URL публикации Facebook:',
+		'Instagram Post URL:': 'URL публикации Instagram:',
+		'Media URL:': 'URL медиа:',
+		'Insert current date': 'Вставить текущую дату',
+		'Insert current time': 'Вставить текущее время',
+		'Highlight': 'Выделить',
 		dateFormat: 'day.month.year'
 	};
 })();

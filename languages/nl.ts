@@ -45,7 +45,6 @@
 		'Rows:': 'Rijen',
 		'Cols:': 'Kolommen',
 		'Insert a table': 'Tabel',
-		'Insert a horizontal rule': 'Horizontale regel invoegen',
 		'Code': 'Code',
 		'Insert an image': 'Afbeelding invoegen',
 		'E-mail:': 'E-mail',
@@ -53,8 +52,6 @@
 		'URL:': 'URL:',
 		'Insert a link': 'Link invoegen',
 		'Unlink': 'Link verwijderen',
-		'More': 'Meer',
-		'Insert an emoticon': 'Emoticon invoegen',
 		'Video URL:': 'Video URL',
 		'Insert': 'Invoegen',
 		'Cancel': 'Annuleren',
@@ -66,17 +63,17 @@
 		'Insert a YouTube video': 'YouTube video invoegen',
 		'View source': 'Bron bekijken',
 		'Description (optional):': 'Beschrijving (optioneel):',
-		'Enter the image URL:': 'Voer de afbeelding URL in:',
-		'Enter the e-mail address:': 'Voer het e-mailadres in:',
-		'Enter the displayed text:': 'Voer de getoonde tekst in:',
-		'Enter URL:': 'Voer de URL in:',
-		'Enter the YouTube video URL or ID:': 'Voer de YouTube video URL of ID in:',
 		'Insert a Quote': 'Citaat toevoegen',
-		'Invalid YouTube video': 'Ongeldige YouTube video',
-		'Drop files here': 'Plaats bestanden hier',
 
 		// month format, replace - with the date format separator and order in the
 		// order used
+		'Default': 'Standaard',
+		'Facebook post URL:': 'URL van Facebook-bericht:',
+		'Instagram Post URL:': 'URL van Instagram-bericht:',
+		'Media URL:': 'Media-URL:',
+		'Insert current date': 'Huidige datum invoegen',
+		'Insert current time': 'Huidige tijd invoegen',
+		'Maximize': 'Maximaliseren',
 		dateFormat: 'day-month-year'
 	};
 })();

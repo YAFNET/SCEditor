@@ -40,7 +40,6 @@
 		'Rows:': 'Рядків:',
 		'Cols:': 'Cтовпців:',
 		'Insert a table': 'Додати таблицю',
-		'Insert a horizontal rule': 'Додати горизонтальну лінію',
 		'Code': 'Код',
 		'Insert a Quote': 'Додати цитату',
 		'Insert an image': 'Додати зображення',
@@ -49,8 +48,6 @@
 		'URL:': 'URL:',
 		'Insert a link': 'Додати посилання',
 		'Unlink': 'Видалити посилання',
-		'More': 'Більше',
-		'Insert an emoticon': 'Додати смайлик',
 		'Video URL:': 'URL відео:',
 		'Insert': 'Вставити',
 		'Cancel': 'Скасувати',
@@ -62,6 +59,13 @@
 		'Insert a YouTube video': 'Додати відео з YouTube',
 		'View source': 'Показати код',
 		'Maximize': 'Розгорнути редактор',
+		'Default': 'За замовчуванням',
+		'Facebook post URL:': 'URL допису Facebook:',
+		'Instagram Post URL:': 'URL допису Instagram:',
+		'Media URL:': 'URL медіа:',
+		'Insert current date': 'Вставити поточну дату',
+		'Insert current time': 'Вставити поточний час',
+		'Description (optional):': 'Опис (необов\'язково):',
 		dateFormat: 'day.month.year'
 	};
 })();
