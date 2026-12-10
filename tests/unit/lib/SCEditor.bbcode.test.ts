@@ -47,4 +47,24 @@ describe('lib/SCEditor - bbcode format', () => {
 		});
 	});
 
+	it('An image without a description keeps it after a round trip', () => {
+		const html = sceditor.fromBBCode('[img]http://test.com/test.png[/img]');
+
+		expect(html).toContain('alt=""');
+		expect(sceditor.toBBCode(html).trim()).toBe('[img]http://test.com/test.png[/img]');
+	});
+
+	it('An image with a description keeps it after a round trip', () => {
+		const html = sceditor.fromBBCode('[img=http://test.com/test.png]A red bicycle[/img]');
+
+		expect(html).toContain('alt="A red bicycle"');
+		expect(sceditor.toBBCode(html).trim()).toBe('[img=http://test.com/test.png]A red bicycle[/img]');
+	});
+
+	it('The address in the alt of an image is no description', () => {
+		expect(sceditor.toBBCode(
+			'<img src="http://test.com/test.png" alt="http://test.com/test.png" class="img-user-posted img-thumbnail">'
+		).trim()).toBe('[img]http://test.com/test.png[/img]');
+	});
+
 });

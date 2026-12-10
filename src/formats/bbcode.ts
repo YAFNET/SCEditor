@@ -697,17 +697,21 @@ const bbcodeHandlers: Record<string, BBCodeHandler> = {
 
 			desc = attr(element, 'alt');
 
-			if (desc) {
+			// the address is no description (older versions put it into the alt of [img]url[/img])
+			if (desc && desc !== attr(element, 'src')) {
 				return `[img=${attr(element, 'src')}]${desc}[/img]`;
 			}
 
 			return `[img]${attr(element, 'src')}[/img]`;
 		},
 		html: function (token: BBCodeToken, attrs: BBCodeAttrs, content: string) {
+			// [img=url]description[/img] has a description, the content of [img]url[/img] is the address
+			const desc = attrs.defaultattr ? content : '';
+
 			attrs.defaultattr =
 				escapeEntities(attrs.defaultattr ?? null, true) || content;
 
-			return `<img src="${escapeUriScheme(attrs.defaultattr)}" alt="${content
+			return `<img src="${escapeUriScheme(attrs.defaultattr)}" alt="${desc
 			}" class="img-user-posted img-thumbnail" />`;
 		}
 	},

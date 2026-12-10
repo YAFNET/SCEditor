@@ -477,35 +477,35 @@ describe('formats/bbcode#Parser - To HTML', () => {
 			parser.toHTML('[img]http://test.com/test.png[/img]'),
 			'Normal'
 		).toBeHtmlEqual(
-			'<div><img src="http://test.com/test.png" alt="http://test.com/test.png" class="img-user-posted img-thumbnail" /></div>\n'
+			'<div><img src="http://test.com/test.png" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 
 		expect(
 			parser.toHTML('[img width=10]http://test.com/test.png[/img]'),
 			'Width only'
 		).toBeHtmlEqual(
-			'<div><img src="http://test.com/test.png" alt="http://test.com/test.png" class="img-user-posted img-thumbnail" /></div>\n'
+			'<div><img src="http://test.com/test.png" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 
 		expect(
 			parser.toHTML('[img height=10]http://test.com/test.png[/img]'),
 			'Height only'
 		).toBeHtmlEqual(
-			'<div><img src="http://test.com/test.png" alt="http://test.com/test.png" class="img-user-posted img-thumbnail" /></div>\n'
+			'<div><img src="http://test.com/test.png" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 
 		expect(
 			parser.toHTML('[img]http://test.com/test.png[/img]'),
 			'No size'
 		).toBeHtmlEqual(
-			'<div><img src="http://test.com/test.png" alt="http://test.com/test.png" class="img-user-posted img-thumbnail" /></div>\n'
+			'<div><img src="http://test.com/test.png" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 
 		expect(
 			parser.toHTML('[img]http://test.com/test.png?test&&test[/img]'),
 			'Ampersands in URL'
 		).toBeHtmlEqual(
-			'<div><img src="http://test.com/test.png?test&amp;&amp;test" alt="http://test.com/test.png?test&amp;&amp;test" class="img-user-posted img-thumbnail" /></div>\n'
+			'<div><img src="http://test.com/test.png?test&amp;&amp;test" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 	});
 
@@ -587,7 +587,7 @@ describe('formats/bbcode#Parser - XSS', () => {
 			'Inject attribute'
 		).toBe(
 			'<div><img src="fake.png&#34; onerror=&#34;alert(' +
-			'String.fromCharCode(88,83,83))" alt="fake.png&#34; onerror=&#34;alert(String.fromCharCode(88,83,83))" class="img-user-posted img-thumbnail" /></div>\n'
+			'String.fromCharCode(88,83,83))" alt="" class="img-user-posted img-thumbnail" /></div>\n'
 		);
 
 		expect(
