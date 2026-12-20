@@ -898,7 +898,6 @@ const bbcodeHandlers: Record<string, BBCodeHandler> = {
 			}
 		},
 		isInline: false,
-		allowedChildren: ['#', '#newline'],
 		format: function (element: Any, content: string) {
 			let type;
 

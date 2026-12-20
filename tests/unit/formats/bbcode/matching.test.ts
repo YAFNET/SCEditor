@@ -273,4 +273,24 @@ describe('plugins/bbcode - Matching', () => {
 		expect(roundTrip('[note=info]a[/note]')).toBe('[note=info]a[/note]');
 	});
 
+	it('Should convert the BBCodes inside a note', () => {
+		const mockEditor = { opts: defaultOptions, __UNSTABLE__sanitize: x => x };
+		(new sceditor.formats.bbcode()).init.call(mockEditor);
+
+		const roundTrip = (bbcode) => mockEditor.toBBCode(mockEditor.fromBBCode(bbcode)).trim();
+
+		const note = '[note=warning][b]Title[/b]\nText [url=https://example.com]link[/url]\n\n[i]end[/i][/note]';
+
+		expect(mockEditor.fromBBCode(note)).not.toContain('[b]');
+		expect(mockEditor.fromBBCode(note)).not.toContain('[url');
+		expect(roundTrip(note)).toBe(note);
+
+		const list = mockEditor.fromBBCode('[note=info]a\n[list]\n[*]b\n[*]c\n[/list][/note]');
+		expect(list).toContain('<li');
+
+		const listBBCode = mockEditor.toBBCode(list).trim();
+		expect(listBBCode).toMatch(/^\[note=info\]a\n\[list\][^]*b[^]*c[^]*\[\/list\]\s*\[\/note\]$/);
+		expect(roundTrip(listBBCode), 'Stable').toBe(listBBCode);
+	});
+
 });
