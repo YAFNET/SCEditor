@@ -3,6 +3,7 @@
  *
  * Replaces the old Gruntfile.js pipeline:
  *  - sass -> postcss (autoprefixer + cssnano + banner)   => dist/sceditor.min.css
+ *    and mirrored with RTLCSS for right-to-left pages     => dist/sceditor.rtl.min.css
  *  - vite (rollup) bundles src/sceditor.ts - which imports the built-in
  *    formats/icons/plugins as ES modules - into iife/es/umd variants, each
  *    minified with terser:
@@ -22,6 +23,7 @@ import postcss from 'postcss';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import postcssHeader from 'postcss-header';
+import rtlcss from 'rtlcss';
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const distDir = path.join(rootDir, 'dist');
@@ -66,6 +68,17 @@ async function clean() {
 	await mkdir(path.join(distDir, 'languages'), { recursive: true });
 }
 
+// The script sets these classes for the left and the right edge of the
+// screen, they are the same in both directions
+const keepScreenEdges = {
+	postcssPlugin: 'keep-screen-edges',
+	Once(root) {
+		root.walkRules(/\.sceditor-toolbar-more-/, (rule) => {
+			rule.before({ text: 'rtl:ignore' });
+		});
+	}
+};
+
 async function buildCss() {
 	// the editor (toolbar, dialogs) and the content inside the editor (styles option)
 	const files = {
@@ -78,13 +91,23 @@ async function buildCss() {
 			sourceMap: false
 		});
 
-		const result = await postcss([
-			autoprefixer(),
-			cssnano(),
-			postcssHeader({ header: banner })
-		]).process(compiled.css, { from: undefined });
+		const styles = { [target]: [] };
 
-		await writeFile(path.join(distDir, target), result.css);
+		// the content styles have no left or right
+		if (target === 'sceditor.min.css') {
+			styles['sceditor.rtl.min.css'] = [keepScreenEdges, rtlcss];
+		}
+
+		for (const [file, plugins] of Object.entries(styles)) {
+			const result = await postcss([
+				autoprefixer(),
+				...plugins,
+				cssnano(),
+				postcssHeader({ header: banner })
+			]).process(compiled.css, { from: undefined });
+
+			await writeFile(path.join(distDir, file), result.css);
+		}
 	}
 }
 
