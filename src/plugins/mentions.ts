@@ -150,9 +150,20 @@ PluginManager.plugins.mentions = function (this: Any) {
 				: opts.element.getContentAreaContainer().contentWindow.document.body.getBoundingClientRect();
 
 			pos.y = parentRect.top + 30;
-			pos.x = parentRect.left + 20;
 
-			$lookup.style.left = pos.x + 'px';
+			const win = $e.ownerDocument.defaultView;
+
+			if (win.getComputedStyle($e).direction === 'rtl') {
+				// the text starts at the right edge; the list is outside of the
+				// element with the direction of the editor
+				$lookup.dir = 'rtl';
+				pos.x = $e.ownerDocument.documentElement.clientWidth - parentRect.right + 20;
+				$lookup.style.right = pos.x + 'px';
+			} else {
+				pos.x = parentRect.left + 20;
+				$lookup.style.left = pos.x + 'px';
+			}
+
 			$lookup.style.top = pos.y + 'px';
 
 			// query
