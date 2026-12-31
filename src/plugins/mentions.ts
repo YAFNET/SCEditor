@@ -11,6 +11,7 @@
  */
 import { entities as escapeEntities } from '../lib/escape.js';
 import PluginManager from '../lib/PluginManager.js';
+import { SOURCE_CLASS } from '../lib/sourceHighlighter.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -91,7 +92,10 @@ PluginManager.plugins.mentions = function (this: Any) {
 
 		const $lookup = document.createElement('div');
 		$lookup.className = `fixed-top autohide ${opts.lookup}`;
-		$e.parentNode.insertBefore($lookup, $e.nextSibling);
+		// the highlighted source editor has an element around the textarea that
+		// scrolls and cuts off its content: the list goes after that one
+		const $area = $e.closest(`.${SOURCE_CLASS}`) || $e;
+		$area.parentNode.insertBefore($lookup, $area.nextSibling);
 
 		$e.addEventListener('keydown', processKey);
 		$e.addEventListener('keyup', showLookup);
@@ -114,10 +118,10 @@ PluginManager.plugins.mentions = function (this: Any) {
 			let sel, text, curr;
 
 			if (opts.element.inSourceMode()) {
-				sel = document.getSelection();
 				const $parent = opts.element.getSourceEditor();
 				text = $parent.value || '';
-				curr = (sel as Any).baseOffset;
+				// the selection of the document has no position in a textarea
+				curr = $parent.selectionStart;
 
 			} else {
 				sel = opts.element.getContentAreaContainer().contentWindow.document.getSelection();
@@ -146,7 +150,7 @@ PluginManager.plugins.mentions = function (this: Any) {
 			const pos = { x: 0, y: 0 };
 
 			const parentRect = opts.element.inSourceMode()
-				? opts.element.getSourceEditor().getBoundingClientRect()
+				? $area.getBoundingClientRect()
 				: opts.element.getContentAreaContainer().contentWindow.document.body.getBoundingClientRect();
 
 			pos.y = parentRect.top + 30;

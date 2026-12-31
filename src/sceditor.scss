@@ -7,6 +7,7 @@
  * SCEditor is licensed under the MIT license:
  *	http://www.opensource.org/licenses/mit-license.php
  */
+@use 'source-highlight';
  
 .sceditor-container,
 .sceditor-container div,
@@ -18,7 +19,7 @@ div.sceditor-dropdown div {
 }
 
 .sceditor-container iframe,
-.sceditor-container textarea:not(.textarea-input) {
+.sceditor-container textarea:not(.textarea-input):where(:not(.pce-textarea)) {
     display: block;
     flex: 1 1 0%;
     line-height: 1.25;
@@ -33,7 +34,7 @@ div.sceditor-dropdown div {
     min-height: 1px;
 }
 
-.sceditor-container textarea:not(.textarea-input) {
+.sceditor-container textarea:not(.textarea-input):where(:not(.pce-textarea)) {
     margin: 7px 5px;
 }
 
@@ -111,7 +112,7 @@ body.sceditor-placeholder::before {
      display:none!important
 }
 
-.sourceMode textarea:not(.textarea-input) {
+.sourceMode textarea:not(.textarea-input):where(:not(.pce-textarea)) {
         background-color: var(--bs-tertiary-bg);
 }
 

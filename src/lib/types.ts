@@ -252,6 +252,7 @@ export interface SCEditorOptions {
 	spellcheck: boolean;
 	runWithoutWysiwygSupport: boolean;
 	startInSourceMode: boolean;
+	sourceHighlight: boolean;
 	id: string | null;
 	plugins: string;
 	zIndex: number | null;

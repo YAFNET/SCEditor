@@ -1,0 +1,79 @@
+// The source mode with line numbers and highlighted BBCodes (sourceHighlight option)
+@use 'sass:meta';
+@use 'sass:string';
+
+// The colors come from the bootstrap theme (light and dark). A theme can set its own with the variables
+// --sceditor-source-*. The colors of the code blocks of YAF.NET (--yaf-code-*) are used if they are set.
+@function source-color($name, $yaf-name, $default) {
+    @return string.unquote("var(--sceditor-source-#{$name}, var(--yaf-code-#{$yaf-name}, #{$default}))");
+}
+
+// A color of the theme that is readable on the background: the hue and the saturation stay, only the lightness is
+// limited (at most .44 on a light page, at least .82 on a dark one). Same as the code blocks of YAF.NET.
+//
+// The mix with black (light page) or white (dark page) tells both cases apart, its lightness is below or above .5;
+// "/ .48" undoes the mix. A browser without relative colors shows the source without colors.
+@function theme-color($name) {
+    $mixed: "color-mix(in oklab, var(--bs-#{$name}) 48%, var(--source-contrast))";
+    $dark: "clamp(0, (l - .5) * 1000, 1)";
+    $lightness: "(1 - #{$dark}) * min(l / .48, .44) + #{$dark} * max((l - .52) / .48, .82)";
+
+    @return string.unquote("oklch(from #{$mixed} calc(#{$lightness}) calc(c / .48) h)");
+}
+
+// the layout of the editor sets a z-index for every div
+.sceditor-container .prism-code-editor div {
+    z-index: auto;
+}
+
+// The layout has its own styles for right-to-left editors
+/* rtl:begin:ignore */
+.sceditor-container {
+    @include meta.load-css('pkg:prism-code-editor/layout.css');
+    @include meta.load-css('pkg:prism-code-editor/rtl-layout.css');
+}
+/* rtl:end:ignore */
+
+.sceditor-container .sceditor-source {
+    --source-contrast: var(--bs-body-color);
+    --source-muted: color-mix(in srgb, var(--source-contrast) 65%, var(--bs-body-bg));
+
+    --pce-bg: #{source-color(bg, bg, var(--bs-tertiary-bg))};
+    --pce-bg-highlight: #{source-color(line-bg, highlight-bg, color-mix(in srgb, var(--bs-primary) 12%, transparent))};
+    --pce-line-number: #{source-color(line-number, line-number, var(--source-muted))};
+    --pce-cursor: currentcolor;
+    --pce-selection: color-mix(in srgb, var(--bs-primary) 35%, transparent);
+
+    // black on a light page and white on a dark one: some themes are dark in the light mode too
+    @supports (color: oklch(from red l c h)) {
+        --source-contrast: oklch(from var(--bs-body-bg) calc((.65 - l) * 1000) 0 0);
+    }
+
+    flex: 1 1 0%;
+    // Allow to shrink
+    min-height: 1px;
+    color: #{source-color(color, color, var(--bs-body-color))};
+}
+
+.sceditor-source {
+    .pce-textarea::placeholder {
+        color: var(--bs-secondary-color);
+    }
+
+    .token.punctuation,
+    .token.attr-equals {
+        color: #{source-color(punctuation, comment, var(--source-muted))};
+    }
+
+    .token.tag {
+        color: #{source-color(tag, tag, theme-color(danger))};
+    }
+
+    .token.attr-name {
+        color: #{source-color(attr-name, number, theme-color(warning))};
+    }
+
+    .token.attr-value {
+        color: #{source-color(attr-value, string, theme-color(success))};
+    }
+}

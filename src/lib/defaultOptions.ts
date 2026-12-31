@@ -227,6 +227,14 @@ const defaultOptions: SCEditorOptions = {
 	startInSourceMode: false,
 
 	/**
+	 * If to show line numbers and to highlight the BBCodes in source mode.
+	 *
+	 * The colors come from the bootstrap theme, they can be changed with the
+	 * CSS variables --sceditor-source-* (see sceditor.scss).
+	 */
+	sourceHighlight: false,
+
+	/**
 	 * Optional ID to give the editor.
 	 */
 	id: null,

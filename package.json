@@ -84,6 +84,7 @@
     "webpack-dev-server": "^6.4.1"
   },
   "dependencies": {
-    "dompurify": "^3.5.1"
+    "dompurify": "^3.5.1",
+    "prism-code-editor": "^5.4.1"
   }
 }

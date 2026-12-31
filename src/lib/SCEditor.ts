@@ -10,6 +10,8 @@ import _tmpl from './templates.js';
 import * as escape from './escape.js';
 import * as browser from './browser.js';
 import { getLocaleUrl, loadLocale } from './locale.js';
+import { createSourceHighlighter } from './sourceHighlighter.js';
+import type { SourceHighlighter } from './sourceHighlighter.js';
 import DOMPurify from 'dompurify';
 import type {
 	SCEditorInstance,
@@ -169,6 +171,17 @@ export default function SCEditor(
 	 * @private
 	 */
 	let sourceEditor: HTMLTextAreaElement;
+
+	/**
+	 * The element of the source editor that is shown, hidden and scrolled:
+	 * the textarea or, with the sourceHighlight option, the element around it
+	 */
+	let sourceContainer: HTMLElement;
+
+	/**
+	 * Only set with the sourceHighlight option
+	 */
+	let sourceHighlighter: SourceHighlighter | null = null;
 
 	let footer: HTMLDivElement;
 
@@ -570,7 +583,15 @@ export default function SCEditor(
 	 * @private
 	 */
 	initEditor = function () {
-		sourceEditor = dom.createElement('textarea') as HTMLTextAreaElement;
+		if (options.sourceHighlight) {
+			sourceHighlighter = createSourceHighlighter(options.format);
+			sourceEditor = sourceHighlighter.textarea;
+			sourceContainer = sourceHighlighter.container;
+		} else {
+			sourceEditor = dom.createElement('textarea') as HTMLTextAreaElement;
+			sourceContainer = sourceEditor;
+		}
+
 		wysiwygEditor = dom.createElement('iframe', {
 			frameborder: 0,
 			allowfullscreen: true
@@ -597,7 +618,7 @@ export default function SCEditor(
 			dom.hide(wysiwygEditor);
 		} else {
 			dom.addClass(editorContainer, 'wysiwygMode');
-			dom.hide(sourceEditor);
+			dom.hide(sourceContainer);
 		}
 
 		if (!options.spellcheck) {
@@ -614,7 +635,7 @@ export default function SCEditor(
 
 		// Add the editor to the container
 		dom.appendChild(editorContainer, wysiwygEditor);
-		dom.appendChild(editorContainer, sourceEditor);
+		dom.appendChild(editorContainer, sourceContainer);
 		dom.appendChild(editorContainer, footer);
 
 		// TODO: make this optional somehow
@@ -1156,6 +1177,7 @@ export default function SCEditor(
 
 		dom.attr(wysiwygBody, 'dir', dir);
 		dom.attr(sourceEditor, 'dir', dir);
+		sourceHighlighter?.rtl(rtl);
 
 		dom.removeClass(editorContainer, 'rtl');
 		dom.removeClass(editorContainer, 'ltr');
@@ -1467,7 +1489,7 @@ export default function SCEditor(
 
 		dom.off(window, 'pagehide', base.updateOriginal);
 		dom.off(window, 'pageshow', handleFormReset);
-		dom.remove(sourceEditor);
+		dom.remove(sourceContainer);
 		dom.remove(toolbar);
 		dom.remove(editorContainer);
 
@@ -1962,7 +1984,7 @@ export default function SCEditor(
 		const startPos = sourceEditor.selectionStart;
 		const endPos = sourceEditor.selectionEnd;
 
-		const scrollTop = sourceEditor.scrollTop;
+		const scrollTop = sourceContainer.scrollTop;
 		sourceEditor.focus();
 		const currentValue = sourceEditor.value;
 
@@ -1978,7 +2000,8 @@ export default function SCEditor(
 			(endText ? endText.length : 0);
 		sourceEditor.selectionEnd = sourceEditor.selectionStart;
 
-		sourceEditor.scrollTop = scrollTop;
+		sourceHighlighter?.update();
+		sourceContainer.scrollTop = scrollTop;
 		sourceEditor.focus();
 
 		triggerValueChanged();
@@ -2263,6 +2286,7 @@ export default function SCEditor(
 	 */
 	base.setSourceEditorValue = function (value: string) {
 		sourceEditor.value = value;
+		sourceHighlighter?.update();
 
 		triggerValueChanged();
 	};
@@ -2440,7 +2464,7 @@ export default function SCEditor(
 			}
 		}
 
-		dom.toggle(sourceEditor);
+		dom.toggle(sourceContainer);
 		dom.toggle(wysiwygEditor);
 
 		dom.toggleClass(editorContainer, 'wysiwygMode', isInSourceMode);
@@ -3427,6 +3451,7 @@ export default function SCEditor(
 				input.value = before + closeTag + after;
 				input.selectionStart =
 					input.selectionEnd = position;
+				sourceHighlighter?.update();
 				input.focus();
 			}
 		}

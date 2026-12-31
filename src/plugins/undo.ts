@@ -154,7 +154,7 @@ PluginManager.plugins.undo = function (this: Any) {
 	}
 
 	base.signalReady = function () {
-		sourceEditor = editor.getContentAreaContainer().nextSibling;
+		sourceEditor = editor.getSourceEditor();
 		body = editor.getBody();
 		// Scope the counter lookup to this editor instance's own
 		// container - the "editor-Counter" id is not unique across
@@ -203,14 +203,15 @@ PluginManager.plugins.undo = function (this: Any) {
 		sourceEditor.addEventListener('compositionend', compositionHandler);
 
 		// Chrome doesn't trigger selectionchange on textarea so need to
-		// listen to global event
+		// listen to global event. Browsers that trigger it on the textarea
+		// need the capture phase: the source highlighter stops the event there
 		document.addEventListener('selectionchange',
-			documentSelectionChangeHandler);
+			documentSelectionChangeHandler, true);
 	};
 
 	base.destroy = function () {
 		document.removeEventListener('selectionchange',
-			documentSelectionChangeHandler);
+			documentSelectionChangeHandler, true);
 	};
 
 	base.undo = function () {

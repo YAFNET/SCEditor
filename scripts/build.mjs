@@ -88,7 +88,9 @@ async function buildCss() {
 
 	for (const [source, target] of Object.entries(files)) {
 		const compiled = sass.compile(path.join(rootDir, source), {
-			sourceMap: false
+			sourceMap: false,
+			// for the styles of npm packages (pkg:...)
+			importers: [new sass.NodePackageImporter(rootDir)]
 		});
 
 		const styles = { [target]: [] };
