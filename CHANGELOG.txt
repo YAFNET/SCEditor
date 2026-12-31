@@ -1,4 +1,4 @@
-Unreleased:
+Version 3.2.28:
 	Added `sourceHighlight` option: line numbers and highlighted BBCodes in
 		source mode.
 	Fixed the mentions plugin in source mode only finding a name at the start
