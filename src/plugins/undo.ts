@@ -96,13 +96,9 @@ PluginManager.plugins.undo = function (this: Any) {
 		}
 
 		lastState = {};
+		undoStates.push(lastState);
+		// removes the state again when the content exceeds maxLength
 		updateLastState();
-
-		// updateLastState() calls base.undo() (which nulls lastState)
-		// when content exceeds maxLength - don't push a stale/null state
-		if (lastState) {
-			undoStates.push(lastState);
-		}
 	}
 
 	/**
@@ -122,8 +118,14 @@ PluginManager.plugins.undo = function (this: Any) {
 
 		// Update counter (maxLength is opt-in; null/unset means no limit)
 		if (typeof maxLimit === 'number' && editor.val().length > maxLimit) {
-			lastState.value = value;
-			base.undo();
+			// The last state is the rejected content: drop it (so redo can't
+			// bring it back) and go back to the one before, if there is one
+			lastState = null;
+			undoStates.pop();
+
+			if (undoStates.length) {
+				applyState(undoStates[undoStates.length - 1]);
+			}
 			return;
 		}
 

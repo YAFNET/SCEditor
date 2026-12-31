@@ -158,6 +158,19 @@ describe('plugins/undo', () => {
 		expect(text()).toBe('short');
 	});
 
+	it('a value that is longer than maxLength keeps the last change and cannot be redone', () => {
+		createEditor({ maxLength: 20 });
+		editor.val('<p>one</p>');
+		editor.val('<p>two</p>');
+		editor.val(`<p>${'long '.repeat(10)}</p>`);
+		expect(text()).toBe('two');
+
+		redo();
+		expect(text()).toBe('two');
+		undo();
+		expect(text()).toBe('one');
+	});
+
 	it('a text that is already longer than maxLength can be shortened', () => {
 		const textarea = document.createElement('textarea');
 		textarea.value = `<p>${'x'.repeat(30)}</p>`;

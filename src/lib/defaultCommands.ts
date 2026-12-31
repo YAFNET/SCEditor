@@ -540,9 +540,8 @@ const defaultCmds: Record<string, Command> = {
 
 	// START_COMMAND: Note
 	note: {
-		exec: function (this: SCEditorLike, caller?: HTMLElement) {
+		_dropDown: function (editor: SCEditorLike, caller: HTMLElement, callback: (type: string, text: string) => void) {
 			const content = dom.createElement('div');
-			const editor = this;
 			let options = '';
 
 			editor.opts.noteTypes.split(',').forEach(function (noteType) {
@@ -576,16 +575,25 @@ const defaultCmds: Record<string, Command> = {
 					const val = (dom.find(content, '#txt')[0] as HTMLInputElement).value;
 					const type = (dom.find(content, '#type')[0] as HTMLInputElement).value;
 
-					if (val) {
-						editor.wysiwygEditorInsertHtml(
-							`<div class="alert alert-${escape.entities(type)}" role="alert">${escape.entities(val)}</div>`);
-					}
+					callback(type, val);
 
 					editor.closeDropDown(true);
 					e.preventDefault();
 				});
 
-			editor.createDropDown(caller as HTMLElement, 'note', content);
+			editor.createDropDown(caller, 'note', content);
+		},
+		exec: function (this: SCEditorLike, caller?: HTMLElement) {
+			const editor = this;
+
+			(defaultCmds.note._dropDown as DropDownFn)(editor,
+				caller as HTMLElement,
+				function (type: string, text: string) {
+					if (text) {
+						editor.wysiwygEditorInsertHtml(
+							`<div class="alert alert-${escape.entities(type)}" role="alert">${escape.entities(text)}</div>`);
+					}
+				} as DropDownCallback);
 		},
 		tooltip: 'Note'
 	} as Command,

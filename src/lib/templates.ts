@@ -92,6 +92,15 @@ const _templates: Record<string, string> = {
 			FOOTER +
 		'</form>',
 
+	table:
+		'<form class="sceditor-dropdown-form" novalidate>' +
+			'<div class="mb-3"><label for="rows" class="form-label">{rows}</label>' +
+			'<input type="number" id="rows" value="2" min="1" max="100" class="form-control" /></div>' +
+			'<div class="mb-3"><label for="cols" class="form-label">{cols}</label>' +
+			'<input type="number" id="cols" value="2" min="1" max="100" class="form-control" /></div>' +
+			FOOTER +
+		'</form>',
+
 	pastetext:
 		'<form class="sceditor-dropdown-form" novalidate>' +
 			'<div class="mb-3"><label for="txt" class="form-label">{label}</label>' +

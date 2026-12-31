@@ -151,6 +151,23 @@ describe('lib/defaultCommands', () => {
 			expect(dropdown()).toBeNull();
 		});
 
+		it('table inserts the rows and columns', () => {
+			submit('table', { rows: '2', cols: '3' });
+
+			expect(body().querySelectorAll('tr').length).toBe(2);
+			expect(body().querySelectorAll('td').length).toBe(6);
+			expect(dropdown()).toBeNull();
+		});
+
+		it.each([['0', '2'], ['2', '0'], ['101', '2'], ['2', '101']])(
+			'table does not insert %s rows and %s columns', (rows, cols) => {
+				submit('table', { rows, cols });
+
+				expect(body().querySelector('table')).toBeNull();
+				expect(dropdown()).not.toBeNull();
+			}
+		);
+
 		it('code inserts a block with the selected language', () => {
 			const option = open('code').querySelector('[data-language]');
 			const language = option.dataset.language;

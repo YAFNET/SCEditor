@@ -169,7 +169,7 @@ const defaultCommandsOverrides: Record<string, Any> = {
 	bulletlist: {
 		txtExec: function (this: Any, caller: Any, selected: string) {
 			this.insertText(
-				`[list]\n[list]${selected.split(/\r?\n/).join('[/li]\n[li]')}[/li]\n[/ul]`
+				`[list]\n[li]${selected.split(/\r?\n/).join('[/li]\n[li]')}[/li]\n[/list]`
 			);
 		}
 	},
@@ -206,11 +206,13 @@ const defaultCommandsOverrides: Record<string, Any> = {
 			getEditorCommand('note')._dropDown(
 				editor,
 				caller,
-				function (type: string) {
-					editor.insertText(
-						`[note=${type}]`,
-						'[/note]'
-					);
+				function (type: string, text: string) {
+					if (text) {
+						editor.insertText(`[note=${type}]${text}[/note]`);
+					} else {
+						// the selected text is the note
+						editor.insertText(`[note=${type}]`, '[/note]');
+					}
 				}
 			);
 		}
@@ -294,28 +296,14 @@ const defaultCommandsOverrides: Record<string, Any> = {
 	},
 	albums: {
 		txtExec: function (this: Any, caller: Any) {
-			const editor = this;
-
-			getEditorCommand('albums')._dropDown(
-				editor,
-				caller,
-				function (url: string) {
-					editor.insertText(`[albumid]${url}[/albumid]`);
-				}
-			);
+			// the scripts of the page insert the image, in both modes
+			getEditorCommand('albums').exec.call(this, caller);
 		}
 	},
 	attachments: {
 		txtExec: function (this: Any, caller: Any) {
-			const editor = this;
-
-			getEditorCommand('attachments')._dropDown(
-				editor,
-				caller,
-				function (url: string) {
-					editor.insertText(`[attach]${url}[/attach]`);
-				}
-			);
+			// the scripts of the page insert the attachment, in both modes
+			getEditorCommand('attachments').exec.call(this, caller);
 		}
 	},
 	media: {

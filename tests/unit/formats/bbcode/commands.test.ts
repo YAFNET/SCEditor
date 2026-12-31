@@ -58,6 +58,44 @@ describe('formats/bbcode - commands in the source mode', () => {
 		expect(editor.val()).toBe(expected);
 	});
 
+	it('bulletlist makes an item of each selected line', () => {
+		select('one\ntwo');
+		open('bulletlist');
+
+		expect(editor.val()).toBe('[list]\n[li]one[/li]\n[li]two[/li]\n[/list]');
+	});
+
+	it.each([
+		['the typed text', 'note', '[note=warning]note[/note]'],
+		['the selected text when nothing is typed', '', '[note=warning]text[/note]']
+	])('note inserts %s', (_, txt, expected) => {
+		select('text');
+		submit('note', { type: 'warning', txt });
+
+		expect(editor.val()).toBe(expected);
+	});
+
+	it('albums opens the album images', () => {
+		const load = vi.fn();
+		vi.stubGlobal('getAlbumImagesData', load);
+
+		expect(open('albums').querySelector('#PostAlbumsListPlaceholder')).not.toBeNull();
+		expect(load).toHaveBeenCalledWith(6, 0, false);
+	});
+
+	it('attachments opens the upload dialog', () => {
+		const show = vi.fn();
+		vi.stubGlobal('bootstrap', {
+			Modal: function () {
+				this.show = show;
+				this._element = document.createElement('div');
+			}
+		});
+		open('attachments');
+
+		expect(show).toHaveBeenCalledOnce();
+	});
+
 	it('orderedlist makes an item of each selected line', () => {
 		select('one\ntwo');
 		open('orderedlist');
