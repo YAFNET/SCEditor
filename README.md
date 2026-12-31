@@ -2,6 +2,7 @@
 
 [![NPM Version](http://img.shields.io/npm/v/@yafnet/sceditor.svg?style=flat)](https://npmjs.org/package/@yafnet/sceditor)
 [![Built with Vite](http://img.shields.io/badge/BUILT_WITH-VITE-646cff.svg?style=flat)](https://vite.dev/)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FYAFNET%2FSCEditor%2Fbadges%2Fcoverage.json&style=flat)](https://github.com/YAFNET/SCEditor/actions/workflows/build-test.yml)
 [![License](http://img.shields.io/npm/l/sceditor.svg)](https://github.com/samclarke/SCEditor/blob/master/LICENSE.md)
 
 Forked SCEditor for [YAF.NET](https://github.com/YAFNET/YAFNET)

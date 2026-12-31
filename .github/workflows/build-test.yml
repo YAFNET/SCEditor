@@ -27,4 +27,38 @@ jobs:
     - run: npm ci
     - run: npm run build
     - run: npx playwright install
-    - run: npm run test
+    # bash: PowerShell can drop the "--"
+    - run: npm run test -- --coverage
+      shell: bash
+    - run: node scripts/coverage-badge.mjs
+    - uses: actions/upload-artifact@v7
+      with:
+        name: coverage-badge
+        path: coverage/badge/coverage.json
+
+  # Stores the data of the coverage badge in the README in the "badges" branch
+  badge:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # the release workflow only runs after a successful run: a badge must not stop it
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: coverage-badge
+        path: badge
+    - name: Push to the badges branch
+      working-directory: badge
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        git init -b badges
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add coverage.json
+        git commit -m "Update coverage badge"
+        git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges

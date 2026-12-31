@@ -96,4 +96,81 @@ describe('plugins/mentions', () => {
 		// the list is outside of the body that has the direction
 		expect(getComputedStyle(lookup).direction).toBe('rtl');
 	});
+
+	describe('list', () => {
+		const press = (key) => {
+			const event = new KeyboardEvent('keydown', { key, cancelable: true });
+			editor.getSourceEditor().dispatchEvent(event);
+
+			return event;
+		};
+
+		const active = (lookup) => lookup.querySelector('.active').dataset.name;
+
+		/** Opens the list with two users in the source mode. */
+		const openList = async () => {
+			fetch.mockImplementation(() => Promise.resolve({
+				json: () => Promise.resolve([{ id: 1, name: 'Alice' }, { id: 2, name: 'Alina' }])
+			}));
+			createEditor(false);
+			editor.sourceMode(true);
+
+			await mention('@Ali');
+
+			const lookup = $fixture.querySelector('.user.fixed-top');
+			await vi.waitFor(() => {
+				// another word shows the loaded users
+				for (const text of ['@Al', '@Ali']) {
+					editor.val(text);
+					editor.getSourceEditor().setSelectionRange(text.length, text.length);
+					editor.getSourceEditor().dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyX' }));
+				}
+				expect(lookup.querySelectorAll('.mention-li-nt').length).toBe(2);
+			});
+
+			return lookup;
+		};
+
+		it('the arrow keys and the mouse change the active user', async () => {
+			const lookup = await openList();
+			expect(active(lookup)).toBe('Alice');
+
+			expect(press('ArrowDown').defaultPrevented).toBe(true);
+			expect(active(lookup)).toBe('Alina');
+
+			press('ArrowDown');
+			expect(active(lookup)).toBe('Alice');
+
+			press('ArrowUp');
+			expect(active(lookup)).toBe('Alina');
+
+			lookup.querySelector('[data-name="Alice"]').dispatchEvent(new MouseEvent('mouseenter'));
+			expect(active(lookup)).toBe('Alice');
+		});
+
+		it('Escape and a text without a mention hide the list', async () => {
+			const lookup = await openList();
+			const source = editor.getSourceEditor();
+
+			source.dispatchEvent(new KeyboardEvent('keyup', { code: 'Escape' }));
+			expect(lookup.hasAttribute('hidden')).toBe(true);
+			// the keys are for the text again
+			expect(press('ArrowDown').defaultPrevented).toBe(false);
+
+			editor.val('text');
+			source.setSelectionRange(4, 4);
+			source.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyX' }));
+			expect(lookup.hasAttribute('hidden')).toBe(true);
+		});
+
+		it('Enter inserts the active user', async () => {
+			const lookup = await openList();
+
+			press('ArrowDown');
+			press('Enter');
+
+			expect(editor.val()).toContain('[userlink]Alina[/userlink]');
+			expect(lookup.hasAttribute('hidden')).toBe(true);
+		});
+	});
 });

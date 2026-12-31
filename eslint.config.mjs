@@ -130,6 +130,8 @@ const tsStyleRules = {
 };
 
 export default [
+	// the report of npm run test:coverage
+	{ ignores: ['coverage/**'] },
 	{
 		files: ['src/*.js', 'src/lib/**/*.js'],
 		languageOptions: {
