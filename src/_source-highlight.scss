@@ -41,7 +41,8 @@
     --pce-bg: #{source-color(bg, bg, var(--bs-tertiary-bg))};
     --pce-bg-highlight: #{source-color(line-bg, highlight-bg, color-mix(in srgb, var(--bs-primary) 12%, transparent))};
     --pce-line-number: #{source-color(line-number, line-number, var(--source-muted))};
-    --pce-cursor: currentcolor;
+    // not currentcolor: the text of the textarea is transparent, the cursor would be too
+    --pce-cursor: #{source-color(color, color, var(--bs-body-color))};
     --pce-selection: color-mix(in srgb, var(--bs-primary) 35%, transparent);
 
     // black on a light page and white on a dark one: some themes are dark in the light mode too
