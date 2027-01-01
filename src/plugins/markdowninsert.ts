@@ -8,7 +8,7 @@
  * The Markdown -> HTML converter is self-contained in this file, so no
  * separate Markdown format needs to be loaded.
  *
- * Copyright (C) 2011-2026, Sam Clarke (samclarke.com)
+ * Copyright (C) 2011-2027, Sam Clarke (samclarke.com)
  *
  * SCEditor is licensed under the MIT license:
  *	http://www.opensource.org/licenses/mit-license.php

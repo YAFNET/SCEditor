@@ -97,4 +97,47 @@ describe('lib/SCEditor - toggleSourceMode() with the real bbcode format', () => 
 		expect((range.startContainer.nodeValue || '').slice(range.startOffset))
 			.toMatch(/^brown fox jumps over the lazy dog\./);
 	});
+
+	const contents = [
+		'hello\nworld',
+		'[b]hello[/b]',
+		'[quote=Joe]hi[/quote]\ntext',
+		'[code]hi[/code]\n',
+		'[list]\n[li]a[/li]\n[/list]\n',
+		'[center]x[/center]\n',
+		'[img]http://example.com/a.png[/img]',
+		'[url=http://example.com/]link[/url]',
+		'a\n\nb'
+	];
+
+	it.each(contents)('does not add a new line when the caret is not in a block - %j', (source) => {
+		sceditor.val(source);
+
+		const body = sceditor.getBody();
+		const range = body.ownerDocument.createRange();
+
+		range.setStart(body, 0);
+		sceditor.getRangeHelper().selectRange(range);
+
+		sceditor.toggleSourceMode();
+
+		expect(sceditor.val()).toBe(source);
+		expect(sceditor.getSourceEditor().selectionStart).toBe(0);
+	});
+
+	it.each(contents)('does not change the content for any caret in the source - %j', (source) => {
+		sceditor.sourceMode(true);
+
+		for (let pos = 0; pos <= source.length; pos++) {
+			sceditor.val(source);
+			sceditor.sourceEditorCaret({ start: pos, end: pos });
+			sceditor.toggleSourceMode();
+
+			expect(sceditor.getBody().innerHTML).not.toMatch(/caret-marker/);
+
+			sceditor.toggleSourceMode();
+
+			expect(sceditor.val(), `caret at ${pos}`).toBe(source);
+		}
+	});
 });

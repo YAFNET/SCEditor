@@ -337,8 +337,8 @@ describe('lib/defaultCommands', () => {
 	});
 
 	it.each([
-		[new Date(2026, 0, 2, 3, 4, 5), '2026-01-02', '03:04:05'],
-		[new Date(2026, 10, 12, 13, 14, 15), '2026-11-12', '13:14:15']
+		[new Date(2027, 0, 2, 3, 4, 5), '2027-01-02', '03:04:05'],
+		[new Date(2027, 10, 12, 13, 14, 15), '2027-11-12', '13:14:15']
 	])('date and time insert %s', (now, date, time) => {
 		vi.useFakeTimers({ toFake: ['Date'], now });
 		editor.opts.dateFormat = 'year-month-day';

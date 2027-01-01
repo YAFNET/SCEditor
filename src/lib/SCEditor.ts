@@ -2379,6 +2379,71 @@ export default function SCEditor(
 	}
 
 	/**
+	 * Converts the source to the HTML of the WYSIWYG editor
+	 * @private
+	 */
+	function sourceToHtml(source: string): string {
+		return 'toHtml' in format && format.toHtml ?
+			format.toHtml(source) : source;
+	}
+
+	/**
+	 * Converts the source to HTML with the caret marker in it.
+	 *
+	 * The marker must not change the content: in front of a block it would
+	 * add an empty line and inside of a tag it would break the tag. In that
+	 * case the caret is moved behind the next tag.
+	 *
+	 * @return The HTML, or null if there is no position for the marker
+	 * @private
+	 */
+	function sourceToMarkedHtml(source: string, caretPos: number): string | null {
+		const html = sourceToHtml(source);
+		let pos = caretPos;
+
+		for (let tries = 0; tries < 5; tries++) {
+			const markedHtml = sourceToHtml(
+				source.slice(0, pos) + caretMarker + source.slice(pos)
+			);
+			const index = markedHtml.indexOf(caretMarker);
+			const before = markedHtml.slice(0, Math.max(index, 0));
+			// e.g. in the URL of an image
+			const isInTag = before.lastIndexOf('<') > before.lastIndexOf('>');
+
+			if (index > -1 && !isInTag &&
+				markedHtml.replace(caretMarker, '') === html) {
+				return markedHtml;
+			}
+
+			const tagEnd = source.slice(pos).search(/[\]>]/);
+
+			if (tagEnd < 0) {
+				break;
+			}
+
+			pos += tagEnd + 1;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Places the caret at the end of the WYSIWYG editor
+	 * @private
+	 */
+	function placeWysiwygCaretAtEnd(): void {
+		const last = wysiwygBody.lastElementChild || wysiwygBody;
+		const range = wysiwygDocument.createRange();
+
+		range.selectNodeContents(last);
+		// in front of the <br> of an empty line
+		range.collapse(!last.textContent);
+
+		(rangeHelper as RangeHelperInstance).selectRange(range);
+		currentSelection = range;
+	}
+
+	/**
 	 * Finds the caret marker in the WYSIWYG editor, removes it and
 	 * places the caret where it was found.
 	 * @private
@@ -2424,6 +2489,11 @@ export default function SCEditor(
 			return;
 		}
 
+		// The marker can change how the content is converted, e.g. it becomes
+		// a line of its own when the caret is not inside of a block. So the
+		// source is converted without it, the marker only finds the caret.
+		const source = isInSourceMode ? '' : base.getWysiwygEditorValue();
+
 		// Mark the current caret position before anything is touched so
 		// it can be found again after the content has been round-tripped
 		// through the format converter.
@@ -2437,13 +2507,15 @@ export default function SCEditor(
 
 		if (isInSourceMode) {
 			const value = sourceEditor.value;
-			const markedSource = value.slice(0, sourceCaretPos) +
-				caretMarker + value.slice(sourceCaretPos);
-			const markedHtml = 'toHtml' in format && format.toHtml ?
-				format.toHtml(markedSource) : markedSource;
+			const markedHtml = sourceToMarkedHtml(value, sourceCaretPos);
 
-			base.setWysiwygEditorValue(markedHtml);
-			restoreWysiwygCaretFromMarker();
+			if (markedHtml) {
+				base.setWysiwygEditorValue(markedHtml);
+				restoreWysiwygCaretFromMarker();
+			} else {
+				base.setWysiwygEditorValue(sourceToHtml(value));
+				placeWysiwygCaretAtEnd();
+			}
 		} else {
 			const markedSource = base.getWysiwygEditorValue();
 
@@ -2451,11 +2523,9 @@ export default function SCEditor(
 				wysiwygMarker.parentNode.removeChild(wysiwygMarker);
 			}
 
-			const caretPos = markedSource.indexOf(caretMarker);
-			const source = caretPos > -1 ?
-				markedSource.slice(0, caretPos) +
-					markedSource.slice(caretPos + caretMarker.length) :
-				markedSource;
+			const caretPos = Math.min(
+				markedSource.indexOf(caretMarker), source.length
+			);
 
 			base.setSourceEditorValue(source);
 
